@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Soal Lengkap · SD, SMP, SMA, Pondok</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(135deg, #0a0f1e, #0a1a2a);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .card {
+            background: rgba(26, 26, 46, 0.95);
+            border-radius: 28px;
+            padding: 28px;
+            border: 1px solid #00ff88;
+        }
+        h1 {
+            color: #00ff88;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+        .sub {
+            text-align: center;
+            color: #aaa;
+            margin-bottom: 24px;
+        }
+        .level-selector {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+        .level-btn {
+            background: #1e2a3a;
+            border: none;
+            padding: 12px;
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .level-btn.active {
+            background: #00ff88;
+            color: #000;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #2c3e3e;
+        }
+        .stat {
+            background: #0a0a1a;
+            padding: 8px 16px;
+            border-radius: 30px;
+            text-align: center;
+        }
+        .stat-label {
+            font-size: 10px;
+            color: #888;
+        }
+        .stat-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #00ff88;
+        }
+        .subject-badge {
+            background: #ffaa44;
+            color: #000;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        .question-text {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid #2c3e3e;
+        }
+        .option:hover {
+            border-color: #00ff88;
+            background: #00ff8810;
+        }
+        .option.disabled {
+            cursor: default;
+        }
+        /* WARNA JAWABAN */
+        .option-correct {
+            background: #00ff88 !important;
+            border-color: #00ff88 !important;
+            color: #000 !important;
+        }
+        .option-wrong {
+            background: #ff3366 !important;
+            border-color: #ff3366 !important;
+            color: white !important;
+        }
+        .option-neutral {
+            background: #0a0a1a;
+        }
+        .option-letter {
+            width: 36px;
+            height: 36px;
+            background: #1e2a3a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        .option-correct .option-letter,
+        .option-wrong .option-letter {
+            background: rgba(0,0,0,0.2);
+        }
+        .option-text {
+            flex: 1;
+            font-size: 14px;
+        }
+        .explanation {
+            background: #0a0a1a;
+            border-radius: 16px;
+            padding: 16px;
+            margin-top: 20px;
+            border-left: 4px solid #00ff88;
+            display: none;
+        }
+        .explanation.correct {
+            border-left-color: #00ff88;
+        }
+        .explanation.wrong {
+            border-left-color: #ff3366;
+        }
+        .next-btn {
+            background: #00ff88;
+            border: none;
+            padding: 14px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+        }
+        .next-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .reset-btn {
+            background: #ff3366;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            width: 100%;
+        }
+        .finish-area {
+            text-align: center;
+            padding: 20px;
+            background: #0a0a1a;
+            border-radius: 20px;
+            margin-top: 20px;
+        }
+        footer {
+            text-align: center;
+            font-size: 11px;
+            color: #666;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <h1>📚 SOAL LENGKAP</h1>
+        <div class="sub">Pilih level · SD, SMP, SMA, Pondok</div>
+
+        <div class="level-selector">
+            <button class="level-btn" data-level="SD">🎒 SD</button>
+            <button class="level-btn" data-level="SMP">📚 SMP</button>
+            <button class="level-btn active" data-level="SMA">🎓 SMA</button>
+            <button class="level-btn" data-level="PONDOK">🕌 Pondok</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-label">📊 Skor</div>
+                <div class="stat-value" id="score">0</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">📝 Soal ke-</div>
+                <div class="stat-value" id="questionNum">1</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">💯 Nilai</div>
+                <div class="stat-value" id="nilai">0</div>
+            </div>
+        </div>
+
+        <div id="questionArea"></div>
+
+        <button id="resetBtn" class="reset-btn">🔄 Mulai Ulang / Ganti Level</button>
+    </div>
+    <footer>Pilih level, jawab soal, skor otomatis | Soal tidak akan terulang sampai semua habis</footer>
+</div>
+
+<script>
+    // ============ DATABASE SOAL ============
+    const soalDatabase = {
+        SD: [
+            { text: "2 + 3 = ?", options: ["4", "5", "6", "7"], correct: 1, subject: "Matematika", explanation: "2 + 3 = 5" },
+            { text: "Ibu kota Indonesia adalah?", options: ["Bandung", "Surabaya", "Jakarta", "Medan"], correct: 2, subject: "Geografi", explanation: "Jakarta adalah ibu kota Indonesia" },
+            { text: "Hewan yang bisa terbang adalah?", options: ["Kucing", "Anjing", "Burung", "Ikan"], correct: 2, subject: "IPA", explanation: "Burung adalah hewan yang bisa terbang" },
+            { text: "Warna bendera Indonesia adalah?", options: ["Merah-Putih", "Merah-Biru", "Putih-Hijau", "Hitam-Merah"], correct: 0, subject: "PKN", explanation: "Bendera Indonesia berwarna Merah dan Putih" }
+        ],
+        SMP: [
+            { text: "Apa hasil dari (-5) × 3?", options: ["15", "-15", "8", "-8"], correct: 1, subject: "Matematika", explanation: "(-5) × 3 = -15" },
+            { text: "Siapa pencipta lagu 'Indonesia Raya'?", options: ["W.R. Supratman", "Ismail Marzuki", "Chairil Anwar", "Hamzah Fansuri"], correct: 0, subject: "Seni Budaya", explanation: "W.R. Supratman menciptakan lagu Indonesia Raya" },
+            { text: "Apa nama proses fotosintesis menghasilkan?", options: ["Oksigen", "Karbon dioksida", "Nitrogen", "Hidrogen"], correct: 0, subject: "Biologi", explanation: "Fotosintesis menghasilkan oksigen dan glukosa" }
+        ],
+        SMA: [
+            { text: "Apa turunan dari f(x) = 3x²?", options: ["3x", "6x", "6x²", "3"], correct: 1, subject: "Matematika", explanation: "Turunan 3x² adalah 6x" },
+            { text: "Siapa penulis novel 'Laskar Pelangi'?", options: ["Tere Liye", "Andrea Hirata", "Dee Lestari", "Pramoedya"], correct: 1, subject: "Bahasa Indonesia", explanation: "Andrea Hirata adalah penulis Laskar Pelangi" },
+            { text: "Apa singkatan dari HTML?", options: ["HyperText Markup Language", "High Tech Modern Link", "Hyper Transfer Markup Language", "Home Tool Markup Language"], correct: 0, subject: "TI", explanation: "HTML = HyperText Markup Language" }
+        ],
+        PONDOK: [
+            { text: "Berapa jumlah rukun iman?", options: ["5", "6", "7", "8"], correct: 1, subject: "Aqidah", explanation: "Rukun iman ada 6" },
+            { text: "Siapa nama nabi yang diberi mukjizat membelah laut?", options: ["Nabi Ibrahim", "Nabi Musa", "Nabi Muhammad", "Nabi Nuh"], correct: 1, subject: "Sejarah Islam", explanation: "Nabi Musa AS membelah laut bersama Bani Israil" },
+            { text: "Apa surat pertama yang diturunkan?", options: ["Al-Fatihah", "Al-Ikhlas", "Al-Alaq", "An-Nas"], correct: 2, subject: "Al-Qur'an", explanation: "Surat Al-Alaq ayat 1-5 adalah yang pertama diturunkan" },
+            { text: "Berapa rakaat sholat Isya?", options: ["2", "3", "4", "5"], correct: 2, subject: "Fiqih", explanation: "Sholat Isya terdiri dari 4 rakaat" }
+        ]
+    };
+
+    let currentLevel = "SMA";
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let userAnswers = [];
+    let currentQuestionObj = null;
+
+    const levelBtns = document.querySelectorAll('.level-btn');
+    const scoreEl = document.getElementById('score');
+    const questionNumEl = document.getElementById('questionNum');
+    const nilaiEl = document.getElementById('nilai');
+    const questionArea = document.getElementById('questionArea');
+    const resetBtn = document.getElementById('resetBtn');
+
+    function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function initQuestions() {
+        const original = soalDatabase[currentLevel];
+        currentQuestions = shuffleArray([...original]);
+        currentIndex = 0;
+        userAnswers = new Array(currentQuestions.length).fill(null);
+        updateStats();
+        renderCurrentQuestion();
+    }
+
+    function updateStats() {
+        const answeredCount = userAnswers.filter(a => a !== null).length;
+        const totalScore = userAnswers.reduce((sum, ans, idx) => {
+            if (ans !== null && ans === currentQuestions[idx].correct) {
+                return sum + 10;
+            }
+            return sum;
+        }, 0);
+        scoreEl.innerText = totalScore;
+        questionNumEl.innerText = answeredCount + 1;
+        const nilai = Math.round((totalScore / (currentQuestions.length * 10)) * 100);
+        nilaiEl.innerText = isNaN(nilai) ? 0 : nilai;
+    }
+
+    function renderCurrentQuestion() {
+        if (currentIndex >= currentQuestions.length) {
+            const totalScore = userAnswers.reduce((sum, ans, idx) => {
+                if (ans !== null && ans === currentQuestions[idx].correct) return sum + 10;
+                return sum;
+            }, 0);
+            const nilaiAkhir = Math.round((totalScore / (currentQuestions.length * 10)) * 100);
+            questionArea.innerHTML = `
+                <div class="finish-area">
+                    <h3 style="color:#00ff88;">🎉 SELESAI! 🎉</h3>
+                    <p style="font-size: 24px; margin: 20px 0;">Skor Akhir: ${totalScore} / ${currentQuestions.length * 10}</p>
+                    <p style="font-size: 20px; color: #ffaa44;">Nilai: ${nilaiAkhir}</p>
+                    <button id="restartBtn" style="background:#00ff88; margin-top:20px;">🔄 Kerjakan Ulang</button>
+                </div>
+            `;
+            const restartBtn = document.getElementById('restartBtn');
+            if (restartBtn) {
+                restartBtn.onclick = () => initQuestions();
+            }
+            return;
+        }
+
+        currentQuestionObj = currentQuestions[currentIndex];
+        const userAnswer = userAnswers[currentIndex];
+        const hasAnswered = userAnswer !== null;
+
+        const letters = ['A', 'B', 'C', 'D'];
+        let optionsHtml = '';
+        currentQuestionObj.options.forEach((opt, idx) => {
+            let additionalClass = '';
+            if (hasAnswered) {
+                if (idx === userAnswer) {
+                    additionalClass = (idx === currentQuestionObj.correct) ? 'option-correct' : 'option-wrong';
+                } else if (idx === currentQuestionObj.correct && userAnswer !== null) {
+                    additionalClass = 'option-correct';
+                } else {
+                    additionalClass = 'option-neutral';
+                }
+            } else {
+                additionalClass = 'option-neutral';
+            }
+            optionsHtml += `
+                <div class="option ${hasAnswered ? 'disabled' : ''} ${additionalClass}" data-opt-index="${idx}">
+                    <div class="option-letter">${letters[idx]}</div>
+                    <div class="option-text">${opt}</div>
+                </div>
+            `;
+        });
+
+        questionArea.innerHTML = `
+            <div class="subject-badge">📚 ${currentQuestionObj.subject}</div>
+            <div class="question-text">${currentQuestionObj.text}</div>
+            <div class="options" id="optionsContainer">
+                ${optionsHtml}
+            </div>
+            <div class="explanation" id="explanation">
+                <strong>📖 Pembahasan:</strong><br>
+                ${currentQuestionObj.explanation}
+            </div>
+            <button class="next-btn" id="nextBtn" ${!hasAnswered ? 'disabled' : ''}>${currentIndex === currentQuestions.length - 1 ? '🏁 Selesai' : '➡️ Soal Selanjutnya'}</button>
+        `;
+
+        if (!hasAnswered) {
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.onclick = () => {
+                    if (userAnswers[currentIndex] !== null) return;
+                    const selectedIdx = parseInt(opt.dataset.optIndex);
+                    userAnswers[currentIndex] = selectedIdx;
+                    updateStats();
+                    renderCurrentQuestion();
+                };
+            });
+        } else {
+            const explanationDiv = document.getElementById('explanation');
+            const isCorrect = (userAnswer === currentQuestionObj.correct);
+            explanationDiv.classList.add(isCorrect ? 'correct' : 'wrong');
+            explanationDiv.style.display = 'block';
+            if (!isCorrect) {
+                const correctLetter = letters[currentQuestionObj.correct];
+                explanationDiv.innerHTML = `<strong>📖 Pembahasan:</strong><br>${currentQuestionObj.explanation}<br><br>✅ Jawaban yang benar: ${correctLetter}. ${currentQuestionObj.options[currentQuestionObj.correct]}`;
+            } else {
+                explanationDiv.innerHTML = `<strong>📖 Pembahasan:</strong><br>${currentQuestionObj.explanation}`;
+            }
+        }
+
+        const nextBtn = document.getElementById('nextBtn');
+        if (nextBtn) {
+            nextBtn.onclick = () => {
+                if (userAnswers[currentIndex] !== null) {
+                    currentIndex++;
+                    renderCurrentQuestion();
+                }
+            };
+        }
+    }
+
+    function changeLevel(level) {
+        currentLevel = level;
+        initQuestions();
+    }
+
+    levelBtns.forEach(btn => {
+        btn.onclick = () => {
+            levelBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            changeLevel(btn.dataset.level);
+        };
+    });
+
+    resetBtn.onclick = () => {
+        initQuestions();
+    };
+
+    initQuestions();
+</script>
+</body>
+</html>
